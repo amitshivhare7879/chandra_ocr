@@ -3,3 +3,9 @@ uvicorn
 python-multipart
 requests
 httpx
+python-dotenv
+langchain-openai
+langchain-core
+pdf2image
+python-docx
+supabase

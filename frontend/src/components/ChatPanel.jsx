@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Send } from 'lucide-react';
 
-export function ChatPanel({ messages, setMessages, onHtmlUpdate, filename }) {
+export function ChatPanel({ messages, setMessages, onHtmlUpdate, documentId, token }) {
     const [input, setInput] = useState('');
 
     const handleSend = async () => {
@@ -14,8 +14,11 @@ export function ChatPanel({ messages, setMessages, onHtmlUpdate, filename }) {
         try {
             const response = await fetch('http://localhost:8002/api/chat', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: input, filename }),
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ message: input, document_id: documentId }),
             });
             const data = await response.json();
             setMessages(prev => [...prev, { role: 'assistant', content: data.response }]);
@@ -49,10 +52,11 @@ export function ChatPanel({ messages, setMessages, onHtmlUpdate, filename }) {
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                        placeholder="Type your message..."
-                        className="flex-1 bg-gray-900 border border-gray-600 rounded-md px-3 py-2 text-white focus:outline-none focus:border-blue-500"
+                        placeholder={documentId ? "Type your message..." : "Upload a document first..."}
+                        disabled={!documentId}
+                        className="flex-1 bg-gray-900 border border-gray-600 rounded-md px-3 py-2 text-white focus:outline-none focus:border-blue-500 disabled:opacity-50"
                     />
-                    <button onClick={handleSend} className="p-2 bg-blue-600 rounded-md hover:bg-blue-700">
+                    <button onClick={handleSend} disabled={!documentId} className="p-2 bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50">
                         <Send size={20} />
                     </button>
                 </div>

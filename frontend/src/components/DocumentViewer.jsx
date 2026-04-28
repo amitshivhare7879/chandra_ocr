@@ -40,7 +40,7 @@ export function DocumentViewer({ file, onUpload }) {
                             type="file"
                             className="hidden"
                             onChange={(e) => e.target.files?.[0] && onUpload(e.target.files[0])}
-                            accept="image/*,application/pdf"
+                            accept="image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                         />
                     </label>
                 </div>
