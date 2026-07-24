@@ -77,6 +77,23 @@ export function Auth({ onLogin }) {
             {loading ? <Loader2 className="animate-spin" size={20} /> : isSignUp ? 'Sign Up' : 'Sign In'}
           </button>
         </form>
+
+        <div className="relative flex py-3 items-center">
+          <div className="flex-grow border-t border-gray-700"></div>
+          <span className="flex-shrink mx-4 text-gray-500 text-xs uppercase">Or</span>
+          <div className="flex-grow border-t border-gray-700"></div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onLogin({
+            access_token: 'local-dev-token',
+            user: { email: 'guest@chandra.bot', id: 'development-user-id' }
+          })}
+          className="w-full bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-colors border border-gray-600 flex justify-center items-center"
+        >
+          Continue in Guest Mode (Local DB)
+        </button>
         
         <div className="mt-6 text-center text-sm text-gray-400">
           {isSignUp ? 'Already have an account? ' : "Don't have an account? "}

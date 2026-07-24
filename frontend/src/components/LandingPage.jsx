@@ -41,12 +41,11 @@ export function LandingPage({ onStart }) {
                     </div>
 
                     <div className="flex items-center gap-4">
-                        <button className="text-sm font-medium text-gray-600 hover:text-gray-900">Log in</button>
                         <button
                             onClick={onStart}
                             className="bg-gray-900 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-all flex items-center gap-2"
                         >
-                            Try Demo <ArrowRight size={16} />
+                            Open App <ArrowRight size={16} />
                         </button>
                     </div>
                 </div>
